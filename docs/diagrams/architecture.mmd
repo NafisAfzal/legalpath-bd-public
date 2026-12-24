@@ -1,41 +1,41 @@
 %% LegalPath BD — System Architecture
 %% Source of truth: ARCHITECTURE.md, server.mjs, worker.js, src/*.ts
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 52, "diagramPadding": 10}}}%%
 flowchart TB
     subgraph Visitor["Visitor / Browser"]
-        UI["Bangla / English UI<br/>(src/main.ts, src/ui.ts)"]
-        SW["Service Worker<br/>(worker.js)"]
-        Cache["Cache Storage<br/>(versioned core assets)"]
+        UI["Bangla / English UI"]
+        SW["Service worker<br/>offline cache"]
     end
 
     subgraph Static["Static hosting"]
-        CDN["Cloudflare Pages (production)<br/>legalpath-bd.pages.dev"]
-        Local["Local dev origin (optional)<br/>server.mjs, read-only,<br/>loopback 4173"]
+        CDN["Cloudflare Pages"]
+        Local["Local dev (optional)"]
     end
 
-    subgraph App["Browser-side application logic"]
-        Retrieve["Text retrieval and routing<br/>(src/retrieve.ts)"]
-        Law["Rule engine and readings<br/>(src/law.ts, src/shop.ts)"]
-        Coverage["Activity and jurisdiction<br/>(src/coverage.ts)"]
-        Journey["Guided questions<br/>(src/journey.ts)"]
-        Age["Age validation<br/>(src/age.ts)"]
-        Registry["Source registry, generated<br/>(LEGAL_SOURCE_REGISTER.csv)"]
-        Decision["Decision renderer<br/>(src/decision.ts)"]
+    subgraph App["In-browser logic"]
+        Retrieve["Search &amp; routing"]
+        Law["Rules &amp; readings"]
+        Coverage["Activity &amp; area"]
+        Journey["Guided questions"]
+        Age["Age check"]
+        Registry["Source registry"]
+        Decision["Decision + sources"]
     end
 
-    subgraph Documents["Optional document reader — isolated from rule inputs"]
-        Validate["File preflight<br/>(src/validate.ts)"]
-        Reader["PDF preview<br/>(src/reader.ts, pdfjs-dist)"]
-        OCR["On-request OCR<br/>(public/recognize.js, Tesseract.js)"]
+    subgraph Documents["Document reader (isolated)"]
+        Validate["File check"]
+        Reader["PDF preview"]
+        OCR["OCR on request"]
     end
 
-    subgraph External["Official sources (opened by the user)"]
-        BDLaws["bdlaws.minlaw.gov.bd"]
-        BRTA["brta.gov.bd / bsp.brta.gov.bd"]
-        DNCC["dncc.gov.bd"]
-        DPP["dpp.gov.bd"]
+    subgraph External["Official sources"]
+        BDLaws["BD Laws"]
+        BRTA["BRTA"]
+        DNCC["DNCC"]
+        DPP["DPP"]
     end
 
-    NoBackend["No backend server in production<br/>No database, no user accounts,<br/>no analytics — all logic runs<br/>in the visitor's browser"]
+    NoBackend["No backend in production<br/>No database · no accounts"]
 
     UI --> Retrieve
     UI --> Journey
@@ -53,11 +53,9 @@ flowchart TB
     Validate --> Reader
     Validate --> OCR
 
-    Decision -->|"citations include official links<br/>(noopener, isolated opener)"| External
+    Decision -->|"official links"| External
 
-    SW --> Cache
-    Cache --> UI
-    CDN -->|"first visit installs<br/>core assets"| SW
+    CDN --> SW
     Local --> SW
 
     style Visitor fill:#e3f2fd,stroke:#1565c0

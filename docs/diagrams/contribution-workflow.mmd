@@ -1,19 +1,20 @@
 %% LegalPath BD — Contribution Workflow
 %% Source of truth: .github/workflows/pages.yml (pull_request trigger)
+%%{init: {"flowchart": {"nodeSpacing": 45, "rankSpacing": 60, "diagramPadding": 10}}}%%
 flowchart TD
-    A["Issue: bug report<br/>or proposal"] --> B["Discussion and scope"]
-    B --> C["Branch from main<br/>e.g. fix/…, docs/…"]
-    C --> D["Local work<br/>npm run verify passes"]
-    D --> E["Open pull request<br/>against main"]
-    E --> F["Automatic CI on PR:<br/>dependency audit, typecheck,<br/>build, lint, unit tests,<br/>manifest, browser and<br/>accessibility checks,<br/>secret scan"]
-    F -->|"fails"| G["Fix and push<br/>to the same branch"]
+    A["Issue or proposal"] --> B["Discuss &amp; agree scope"]
+    B --> C["Branch from main"]
+    C --> D["Work + local verify<br/>(npm run verify)"]
+    D --> E["Open pull request"]
+    E --> F["Automatic CI<br/>on the pull request"]
+    F -->|"fails"| G["Fix &amp; push again"]
     G --> F
-    F -->|"passes"| H["Owner review:<br/>evidence, scope,<br/>legal accuracy"]
-    H -->|"changes requested"| I["Address feedback"]
+    F -->|"passes"| H["Owner review<br/>evidence · scope · accuracy"]
+    H -->|"changes wanted"| I["Address feedback"]
     I --> F
     H -->|"approved"| J["Merge to main"]
-    J --> K["CI runs again on main<br/>(verify only — a merge<br/>can never publish)"]
-    K --> L["Production publication is a<br/>separate owner-controlled<br/>manual dispatch, not part of<br/>the contribution flow"]
+    J --> K["CI on main<br/>(verify only)"]
+    K --> L["Publishing stays a<br/>separate owner dispatch"]
 
     style A fill:#e3f2fd,stroke:#1565c0
     style F fill:#fff3e0,stroke:#e65100
