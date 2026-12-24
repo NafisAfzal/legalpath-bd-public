@@ -1,0 +1,25 @@
+# Professional driving licence age in Bangladesh
+
+**Finding as of 22 December 2026, Dhaka.** For an ordinary first professional driving licence, the published Act specifies a minimum of **21 years**. BRTA's guidance agrees. There is a real historical source for age 20, and there is a conflicting live BSP page. Neither establishes a current alternative route at age 20. Keep that discrepancy visible, explain its limits and refer personal eligibility, vehicle category and transitional cases to BRTA. This is a comparison of official sources without professional legal sign-off.
+
+## Evidence and chronology
+
+| Instrument or page | Provision and date | Finding |
+|---|---|---|
+| [Motor Vehicles Ordinance, 1983, Ordinance LV](https://bdlaws.minlaw.gov.bd/act-print-654.html?lang=bn) | Dated 22 September 1983. §§1(2), 7(1), 15(1). The original commencement notification was not verified. | The official consolidated text flags the repeal. Section 7(1) linked eligibility to apply to the driving disqualifications in §4. Section 15(1) dealt with specified non-commercial Defence Services driving, with an age provision of its own. |
+| [Ordinance LV, §4](https://bdlaws.minlaw.gov.bd/act-print-654/section-print-22065.html) | §4(2), historical | Restricted professional driving in a public place below 20, subject to §15. This addresses driving and must be read with the former grant rules. |
+| [Road Transport Act, 2018, Act 47, §125](https://bdlaws.minlaw.gov.bd/act-1262/act-chapter-print-2129.html) | Dated 8 October 2018. [Road Transport and Highways Division register, item 7](https://rthd.gov.bd/pages/laws) lists SRO 333-Law/2019 dated 22 October 2019 with commencement on **1 November 2019**. | Section 125(1) repealed the 1983 Ordinance. Subsections (2)–(4) preserve prior actions, deal with pending proceedings and continue previous subordinate instruments until rules or regulations under the Act. Do not calculate a legacy case from today's application form. |
+| [সড়ক পরিবহণ আইন, ২০১৮, §6](https://bdlaws.minlaw.gov.bd/act-print-1262/section-print-47858.html) | §6(2)(ক), effective 1 November 2019 | Minimum age 21 for professional issue and 18 for non-professional issue. Age alone cannot satisfy §6(2)(খ)–(ঙ), which also sets education, fitness, assessment and additional conditions. |
+| [Act 47, Chapter II](https://bdlaws.minlaw.gov.bd/act-1262/act-chapter-print-2117.html) | §§5, 7–9 | Public transport permission, disability assessment, Defence Services licences and foreign nationals have distinct provisions. Section 8(2) permits a specific driving-test exception, expressly subject to §6(2). It provides no general reduction to 20. |
+| [BRTA driving licence guidance](https://brta.gov.bd/pages/static-pages/6922e12b933eb65569e2aa50) | Administrative page updated 17 May 2023 | The opening conditions give 21 for professional and 18 for non-professional applicants. This corroborates the Act. |
+| [BSP Driving License](https://bsp.brta.gov.bd/drivingLicense?lan=bn) and [indexed path variant](https://bsp.brta.gov.bd/bsp/drivingLicense?lan=bn) | Undated guidance. Initial 404 responses were followed by repeated HTTP 200 responses on the first path on the same day. | The retrieved Bangla page states 20 as a general professional minimum and for the professional light category. There is no verified publication date, supersession notice or linked exemption explaining the difference. Do not use the BSP page for a positive result. |
+
+## Interpretation and remaining checks
+
+The **statutory** predecessor is demonstrably repealed. The **webpage** may carry over its threshold, but identical numbers do not establish how or when that page was written. The live page mentions light vehicles as well as the general threshold. That observation alone does not establish an exception for light vehicles, learners or a protected applicant group.
+
+I checked the section text and official register, compared BRTA's page and searched government, ministry and press indexes for amendments and relaxations. The [ministry list](https://rthd.gov.bd/pages/laws) includes a draft-amendment consultation dated 9 May 2021 and the 2022 Rules. A consultation cannot show enactment. The review found no authoritative amendment or exemption lowering the ordinary §6(2)(ক) minimum to 20. Full consolidation of every Gazette, circular and special case remains unverified. Obtain the applicable original instrument and qualified review before adding any exception.
+
+## Reproduction
+
+On 22 December 2026 the statutory and BRTA links above were readable through local PowerShell `Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 16`. Compare the numbered provisions and the BRTA page's visible update date. After initial failures for both BSP variants the search query `site:bsp.brta.gov.bd "ন্যূনতম ২০ বছর" পেশাদার হালকা` returned indexed text. A later direct request to the first path returned 35,648 bytes and HTTP 200 on repeated checks. Compare its two professional age statements with the guide. No publication or supersession date was established. Search crawl dates do not date legal changes. Web availability and search caches can change.

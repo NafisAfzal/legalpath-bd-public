@@ -1,0 +1,159 @@
+name: LegalPath Pages
+
+# Continuous integration runs on every pull request and every push to main.
+# Production publishing is only reachable through a manual dispatch that names
+# an exact, owner-approved main commit and an explicit confirmation phrase.
+# The preflight_only input runs the same authorisation and preflight checks
+# without the production switch and skips the publish step entirely.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full 40-character SHA of the approved main commit
+        required: true
+        type: string
+      confirmation:
+        description: Type DEPLOY-LEGALPATH-BD-MAIN to authorise this dispatch (publish or preflight-only)
+        required: true
+        type: string
+      preflight_only:
+        description: Run authorisation and preflight only; never publish, switch not required
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NODE_VERSION: "24.14.1"
+
+jobs:
+  verify:
+    name: Verify build, tests and publication package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: verify-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Check out the dispatched revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --include=dev --include=optional --no-fund --no-audit
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Build the application
+        run: npm run build
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Build and verify the approved publication manifest
+        run: npm run build:pages
+      - name: Browser, accessibility and offline recovery checks
+        run: npm run browser
+      - name: Staged Pages package and viewport checks
+        run: npm run check:pages
+      - name: Scan Git history and publication output for secrets
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --max-time 90 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check --status
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts='--all --full-history' .
+          "$RUNNER_TEMP/gitleaks" dir --redact=100 --no-banner pages-dist
+          test -z "$(git status --porcelain)"
+      - name: Upload the verified publication package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-dist-${{ github.sha }}
+          path: |
+            pages-dist
+            reports/PUBLIC_BETA_FILES.json
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Publish approved commit to Cloudflare Pages
+    needs: verify
+    # Reaching this job requires a manual dispatch. Every further condition is
+    # re-checked inside the run so a bad dispatch fails loudly instead of
+    # silently skipping, and so pull requests can never publish.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: https://legalpath-bd.pages.dev/
+    concurrency:
+      group: legalpath-bd-production
+      cancel-in-progress: false
+    steps:
+      - name: Check out the approved revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Confirm the manual authorisation
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
+          PAGES_PRODUCTION_ENABLED: ${{ vars.PAGES_PRODUCTION_ENABLED }}
+        run: node .github/scripts/deploy-pages.mjs --authorize
+      - name: Rebuild the approved revision from the lockfile
+        run: |
+          npm ci --ignore-scripts --include=dev --include=optional --no-fund --no-audit
+          npm run build:pages
+          npm install --prefix "$RUNNER_TEMP/pages-wrangler" --ignore-scripts --no-fund --no-audit --no-save wrangler@4.176.2
+      - name: Preflight the Cloudflare target without publishing
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
+          PAGES_PRODUCTION_ENABLED: ${{ vars.PAGES_PRODUCTION_ENABLED }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_LOG_SANITIZE: "true"
+          WRANGLER_NO_SKILLS_UPDATE_PROMPTS: "true"
+        run: node .github/scripts/deploy-pages.mjs --preflight
+      - name: Publish to the existing Pages project
+        if: ${{ !inputs.preflight_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
+          PAGES_PRODUCTION_ENABLED: ${{ vars.PAGES_PRODUCTION_ENABLED }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_LOG_SANITIZE: "true"
+          WRANGLER_NO_SKILLS_UPDATE_PROMPTS: "true"
+        run: node .github/scripts/deploy-pages.mjs

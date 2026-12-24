@@ -1,0 +1,162 @@
+{
+  "/404.html": {
+    "bytes": 608,
+    "sha256": "3b14df21bf008bc83116293531b9c349f0bde8e9185a555f0f1061ea613dc648"
+  },
+  "/_headers": {
+    "bytes": 881,
+    "sha256": "0dfe922f57e5d51f6908e4bd33b8ecba2764ab2ca3c4b5010cccaae10abf4687"
+  },
+  "/age.js": {
+    "bytes": 3806,
+    "sha256": "b56a621a61ee106cb2d5a53aedcbf34d4b805af9a993522bb0ed37d38993f89f"
+  },
+  "/bengali.woff2": {
+    "bytes": 107720,
+    "sha256": "4ccdc6269af7581727fc3eea491831bda1962c1baaca7f2c0dec054bfddde478"
+  },
+  "/coverage.js": {
+    "bytes": 20641,
+    "sha256": "92985b419342c00bc900d8027db1f3d3a6ffa5e1f0646fb26d00da507c147e16"
+  },
+  "/decision.js": {
+    "bytes": 9700,
+    "sha256": "6f9af28a5e46853fe67782c7a46343df73897929e594e1dedc299a41e1a857c1"
+  },
+  "/dhaka.svg": {
+    "bytes": 9709,
+    "sha256": "7d3402ca757958d03196f4951f23145d450ccf70ec9eba0686c7904d5730eeaa"
+  },
+  "/font-license.txt": {
+    "bytes": 4381,
+    "sha256": "c0d17a4a6f928d78749dbebfa9d2953b6086c2a1f64cdd1e450cc77fb8199b32"
+  },
+  "/index.html": {
+    "bytes": 1209,
+    "sha256": "2944a0ab494dee363f182ecb994dd44b73fafe613c7c9c29694084185183c684"
+  },
+  "/journey.js": {
+    "bytes": 14790,
+    "sha256": "80a95746dbb28ecf112b922510c73014d1443b77913d22e7f162e09ffb253dec"
+  },
+  "/latin.woff2": {
+    "bytes": 25604,
+    "sha256": "814167d71aec0f1c1e678e23c5317dd977f9c464e06678a7bb132c6cbbe36da8"
+  },
+  "/law.js": {
+    "bytes": 26726,
+    "sha256": "7d06d04ff2112adaa22ff8b47618d9925fc0aab346b02c9f351b0554516e892d"
+  },
+  "/logo.svg": {
+    "bytes": 379,
+    "sha256": "e7a25e44017bd6bf425a34d4c18cd21b3d118d8f6ea3cffac914ed3cd1e8575e"
+  },
+  "/main.js": {
+    "bytes": 47528,
+    "sha256": "f4e9b0aeff00130cf758132d434d07268146a9da929960b9f83148e7e6281d29"
+  },
+  "/prepare.css": {
+    "bytes": 1868,
+    "sha256": "915d4b0ffe7c0316b9e8cb18ff1126874425aa679698f1b2a535c8b946d9396f"
+  },
+  "/prepare.js": {
+    "bytes": 19911,
+    "sha256": "fa084aea2f513366f209652731265365d3685ea42a1756872082a17a5f9d0d75"
+  },
+  "/reader.js": {
+    "bytes": 15720,
+    "sha256": "ed3c8a86b2a4092bdd321c423cc7ab8e7727a08f4f6f696167730358422336a1"
+  },
+  "/recognize.js": {
+    "bytes": 773,
+    "sha256": "ce398e6c629c5610319f6a030042ecd1a75e567f754af5af9a69f40682a6b866"
+  },
+  "/registry.js": {
+    "bytes": 33175,
+    "sha256": "c8b9308e6f8a9c57f05ef5767690ba0fab9d2524bb1669af6640477685405fbf"
+  },
+  "/retrieve.js": {
+    "bytes": 18695,
+    "sha256": "1ec96cd580ad3685a1833175af51b9da490e16c9d07551a2dc53fd2c192d9ca8"
+  },
+  "/shop.js": {
+    "bytes": 12738,
+    "sha256": "f7e240a8484c1e15ef8f82dd2dbd0e6e9fe0e9a2e2c606add4440870da1ff080"
+  },
+  "/style.css": {
+    "bytes": 16576,
+    "sha256": "59bff7a2ba61983f6e71c108202be6cc46578641cd81de5e6a940b7e36d5fc97"
+  },
+  "/sw.js": {
+    "bytes": 5106,
+    "sha256": "90512cdccf4dc78a984bd4022e69989d2ca43f612206d744aca9cb10277ecb9d"
+  },
+  "/third-party-notices.txt": {
+    "bytes": 119785,
+    "sha256": "4fb6da67e9f40863a6bcd51dee526eb560768c8ab993173080b64b5ad00e1358"
+  },
+  "/ui.js": {
+    "bytes": 2710,
+    "sha256": "88514c3d14da77282919a8056a0979e7a443ceb58341a2cbf2b63fc5ad45729a"
+  },
+  "/validate.js": {
+    "bytes": 4081,
+    "sha256": "5fbd7f914dd35e5fcb6bb25fab4bd3c2f20c03510c174c0ca2d3a144266cd118"
+  },
+  "/vendor/ben.traineddata.gz": {
+    "bytes": 1373429,
+    "sha256": "a7c1fd170b796d6b8d01b401d4bfcc54409f47b313a200e9e3756ce20d742725"
+  },
+  "/vendor/eng.traineddata.gz": {
+    "bytes": 2952873,
+    "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+  },
+  "/vendor/pdf.min.mjs": {
+    "bytes": 474284,
+    "sha256": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440"
+  },
+  "/vendor/pdf.worker.min.mjs": {
+    "bytes": 1271915,
+    "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+  },
+  "/vendor/pdfjs-dist-license.txt": {
+    "bytes": 10174,
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  "/vendor/tesseract-core-lstm.wasm.js": {
+    "bytes": 3896484,
+    "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+  },
+  "/vendor/tesseract-core-relaxedsimd-lstm.wasm.js": {
+    "bytes": 3905767,
+    "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+  },
+  "/vendor/tesseract-core-simd-lstm.wasm.js": {
+    "bytes": 3899472,
+    "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+  },
+  "/vendor/tesseract.js-core-license.txt": {
+    "bytes": 11358,
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+  },
+  "/vendor/tesseract.js-license.txt": {
+    "bytes": 11357,
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "/vendor/tesseract.min.js": {
+    "bytes": 62961,
+    "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e"
+  },
+  "/vendor/tesseract.min.js.LICENSE.txt": {
+    "bytes": 149,
+    "sha256": "cdf963ced7d25a0f98901a547647b4d6e2dbe0197fd78c87a059a87b0e542fe2"
+  },
+  "/vendor/worker.min.js": {
+    "bytes": 111307,
+    "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+  },
+  "/vendor/worker.min.js.LICENSE.txt": {
+    "bytes": 466,
+    "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+  }
+}

@@ -1,0 +1,33 @@
+%% LegalPath BD — User Journey
+%% Source of truth: src/journey.ts, src/retrieve.ts, src/law.ts, src/decision.ts, src/coverage.ts
+flowchart TD
+    A["User opens LegalPath BD<br/>(Bangla or English)"] --> B{"Input method"}
+    B -->|"Types a question<br/>in everyday language"| C["Text retrieval normalises<br/>Unicode and digits, ranks<br/>aliases, authority and terms"]
+    B -->|"Selects a guided<br/>topic or activity"| D["Activity and local-authority<br/>selection flow"]
+
+    C --> E{"Supported match?"}
+    E -->|"Yes"| F["Route to the applicable<br/>rule or reading"]
+    E -->|"Ambiguous"| G["Clarification question:<br/>which task or topic?"]
+    E -->|"No"| H["Abstention with referral<br/>to the relevant office"]
+
+    G --> C
+    D --> I["Guided questions,<br/>one step at a time"]
+    I --> J{"All required<br/>answers given?"}
+    J -->|"No"| I
+    J -->|"Yes"| F
+
+    F --> K["Evidence gate: required<br/>sources present and editorial<br/>window valid on device date"]
+    K -->|"Fails"| L["Result withheld:<br/>source missing or expired"]
+    K -->|"Passes"| M["Decision rendered:<br/>condition met / unmet /<br/>conflict / referral /<br/>conditional checklist"]
+
+    M --> N["Official source citations<br/>with links (noopener)"]
+    M --> O["Stated limitations:<br/>informational summaries,<br/>not legal advice"]
+    M --> P["Next steps, checklist or<br/>referral to the authority"]
+
+    H --> O
+    L --> O
+
+    style A fill:#e3f2fd,stroke:#1565c0
+    style M fill:#e8f5e9,stroke:#2e7d32
+    style L fill:#ffebee,stroke:#c62828
+    style O fill:#fff3e0,stroke:#e65100

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+pages-dist/
+.wrangler/
+*.pem
+*.pfx
+*.key
+.artifacts/
+.env*
+*.log
+src/registry.ts

@@ -1,0 +1,33 @@
+{
+  "name": "legalpath-bd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.1"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "build:pages": "npm run build && node pages.mjs && npm test && node tests/registry.mjs && node tests/scan.mjs",
+    "check:pages": "npm run build:pages && node tests/pages.mjs && node tests/devices.mjs --pages",
+    "typecheck": "node register.mjs && tsc --noEmit",
+    "lint": "biome lint src tests server.mjs register.mjs build.mjs pages.mjs worker.js public/recognize.js assets.mjs baseline.mjs",
+    "browser": "node tests/smoke.mjs && node tests/browser.mjs && node tests/reader.mjs && node tests/cache.mjs && node tests/trade.mjs && node tests/prepare.mjs && node tests/national.mjs && node tests/results.mjs",
+    "verify": "npm run typecheck && npm run build && npm run lint && npm test && npm run browser && node tests/registry.mjs && node tests/scan.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@fontsource-variable/noto-sans-bengali": "5.3.1",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "@tesseract.js-data/ben": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

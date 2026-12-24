@@ -1,0 +1,45 @@
+%% LegalPath BD — CI/CD Workflow
+%% Source of truth: .github/workflows/pages.yml, .github/scripts/deploy-pages.mjs
+flowchart TB
+    subgraph Dev["Local development"]
+        Code["Code or docs change"]
+        LocalVerify["npm run verify<br/>typecheck, build, lint,<br/>unit + browser tests"]
+        Code --> LocalVerify
+    end
+
+    subgraph GH["GitHub repository (private)"]
+        PR["Pull request to main"]
+        Push["Push to main"]
+        Verify["Verify job — automatic<br/>audit, typecheck, build, lint,<br/>unit tests, manifest, browser,<br/>Pages package, secret scan.<br/>A push or PR can never publish"]
+        PR --> Verify
+        Push --> Verify
+    end
+
+    subgraph Manual["Manual dispatch — owner only"]
+        WD["workflow_dispatch from main:<br/>exact 40-char SHA,<br/>confirmation phrase,<br/>optional preflight_only —<br/>runs the same verify job first"]
+        Auth["Authorisation re-check,<br/>after verify, only on dispatch:<br/>event, ref, actor, repo,<br/>SHA and phrase; production<br/>switch required in publish mode"]
+        Preflight["Preflight:<br/>credentials and Pages target<br/>accepted, nothing published"]
+        Fail["Loud failure,<br/>nothing runs"]
+        DryRun["Success,<br/>nothing published"]
+        Publish["Publish (Direct Upload):<br/>only when preflight_only<br/>is false and the switch is set"]
+        WD -.-> Auth
+        Auth -.->|"rejected"| Fail
+        Auth -->|"valid"| Preflight
+        Preflight -->|"preflight_only=true"| DryRun
+        Preflight -->|"publish mode"| Publish
+    end
+
+    subgraph CF["Cloudflare Pages"]
+        Pages["legalpath-bd.pages.dev<br/>production, branch main"]
+    end
+
+    LocalVerify --> PR
+    Verify --> Auth
+    Publish --> Pages
+
+    style Dev fill:#e3f2fd,stroke:#1565c0
+    style GH fill:#f3e5f5,stroke:#6a1b9a
+    style Manual fill:#fff3e0,stroke:#e65100
+    style CF fill:#e8f5e9,stroke:#2e7d32
+    style Fail fill:#ffebee,stroke:#c62828
+    style DryRun fill:#fff9c4,stroke:#f9a825
