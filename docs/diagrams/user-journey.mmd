@@ -1,28 +1,29 @@
 %% LegalPath BD — User Journey
 %% Source of truth: src/journey.ts, src/retrieve.ts, src/law.ts, src/decision.ts, src/coverage.ts
+%%{init: {"flowchart": {"nodeSpacing": 45, "rankSpacing": 60, "diagramPadding": 10}}}%%
 flowchart TD
-    A["User opens LegalPath BD<br/>(Bangla or English)"] --> B{"Input method"}
-    B -->|"Types a question<br/>in everyday language"| C["Text retrieval normalises<br/>Unicode and digits, ranks<br/>aliases, authority and terms"]
-    B -->|"Selects a guided<br/>topic or activity"| D["Activity and local-authority<br/>selection flow"]
+    A["Open LegalPath BD<br/>(Bangla / English)"] --> B{"How do you<br/>want to proceed?"}
+    B -->|"Ask a question"| C["Search matches<br/>your wording"]
+    B -->|"Guided topic"| D["Pick activity<br/>&amp; area"]
 
-    C --> E{"Supported match?"}
-    E -->|"Yes"| F["Route to the applicable<br/>rule or reading"]
-    E -->|"Ambiguous"| G["Clarification question:<br/>which task or topic?"]
-    E -->|"No"| H["Abstention with referral<br/>to the relevant office"]
+    C --> E{"Match found?"}
+    E -->|"Yes"| F["Open matching<br/>rule or reading"]
+    E -->|"Ambiguous"| G["Ask: which task<br/>or topic?"]
+    E -->|"No"| H["No match —<br/>refer to office"]
 
     G --> C
-    D --> I["Guided questions,<br/>one step at a time"]
-    I --> J{"All required<br/>answers given?"}
+    D --> I["Guided questions<br/>one at a time"]
+    I --> J{"All answers<br/>given?"}
     J -->|"No"| I
     J -->|"Yes"| F
 
-    F --> K["Evidence gate: required<br/>sources present and editorial<br/>window valid on device date"]
-    K -->|"Fails"| L["Result withheld:<br/>source missing or expired"]
-    K -->|"Passes"| M["Decision rendered:<br/>condition met / unmet /<br/>conflict / referral /<br/>conditional checklist"]
+    F --> K{"Evidence complete<br/>&amp; in date?"}
+    K -->|"Fails"| L["Withhold result"]
+    K -->|"Passes"| M["Show decision<br/>+ sources"]
 
-    M --> N["Official source citations<br/>with links (noopener)"]
-    M --> O["Stated limitations:<br/>informational summaries,<br/>not legal advice"]
-    M --> P["Next steps, checklist or<br/>referral to the authority"]
+    M --> N["Official citations"]
+    M --> O["Limits stated"]
+    M --> P["Next steps /<br/>checklist"]
 
     H --> O
     L --> O

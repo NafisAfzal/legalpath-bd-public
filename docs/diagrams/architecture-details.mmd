@@ -1,0 +1,56 @@
+%% LegalPath BD — Inside the browser (level 2 of 2)
+%% Source of truth: src/*.ts, worker.js, LEGAL_SOURCE_REGISTER.csv
+%%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 55, "diagramPadding": 10}}}%%
+flowchart TB
+    subgraph Browser["Inside the browser"]
+        SW["Offline cache<br/>(service worker)"]
+        UI["Bangla / English UI"]
+
+        subgraph Logic["Guidance logic"]
+            Retrieve["Search &amp; routing"]
+            Journey["Guided questions"]
+            Age["Age check"]
+            Law["Rules &amp; readings"]
+            Coverage["Activity &amp; area"]
+            Registry["Source registry"]
+            Decision["Decision + sources"]
+        end
+
+        subgraph ReaderBox["Document reader (isolated)"]
+            Validate["File check"]
+            Reader["PDF preview"]
+            OCR["OCR on request"]
+            Iso["Output never feeds<br/>legal decisions"]
+        end
+    end
+
+    subgraph Official["Official government sites"]
+        Sites["BD Laws · BRTA<br/>DNCC · DPP"]
+    end
+
+    SW --> UI
+    UI --> Retrieve
+    UI --> Journey
+    UI --> Age
+    Retrieve --> Law
+    Retrieve --> Coverage
+    Law --> Decision
+    Coverage --> Decision
+    Journey --> Decision
+    Age --> Decision
+    Registry --> Law
+    Registry --> Coverage
+
+    UI --> Validate
+    Validate --> Reader
+    Validate --> OCR
+    Reader -.-> Iso
+    OCR -.-> Iso
+
+    Decision -->|"official links"| Official
+
+    style Browser fill:#e3f2fd,stroke:#1565c0
+    style Logic fill:#fff3e0,stroke:#e65100
+    style ReaderBox fill:#f3e5f5,stroke:#6a1b9a
+    style Official fill:#fce4ec,stroke:#c62828
+    style Iso fill:#fafafa,stroke:#9e9e9e,stroke-dasharray: 5 5

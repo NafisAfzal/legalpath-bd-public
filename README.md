@@ -76,9 +76,19 @@ A dark theme is available on desktop and mobile.
 
 ## Architecture
 
-![LegalPath BD system architecture diagram](assets/diagrams/architecture.png)
+The architecture is shown in two levels: a system overview, then the flow inside the browser.
 
-*The whole application runs in the visitor's browser. There is no backend server in production, no database, no user accounts and no analytics; the static site is served by Cloudflare Pages, and the optional document reader is isolated from the rule logic. Diagram sources: [`docs/diagrams/architecture.mmd`](docs/diagrams/architecture.mmd) · details: [ARCHITECTURE.md](ARCHITECTURE.md).*
+### Level 1 — System overview
+
+![LegalPath BD architecture overview diagram](assets/diagrams/architecture-overview.png)
+
+*Static files are served by Cloudflare Pages (or the optional local dev server) into the visitor's browser, where a service worker caches them for offline use. The app links out to official government sites. There is no backend server in production, no database, no accounts and no analytics. Source: [`docs/diagrams/architecture-overview.mmd`](docs/diagrams/architecture-overview.mmd).*
+
+### Level 2 — Inside the browser
+
+![LegalPath BD in-browser architecture details diagram](assets/diagrams/architecture-details.png)
+
+*All guidance logic runs on the device: search, guided questions and the age check feed the rule engine and activity/area coverage, backed by the generated source registry, and converge on the decision with its citations. The optional document reader sits beside the logic in a clearly isolated box — its PDF/OCR output never feeds legal decisions. Source: [`docs/diagrams/architecture-details.mmd`](docs/diagrams/architecture-details.mmd) · details: [ARCHITECTURE.md](ARCHITECTURE.md).*
 
 ## User journey
 
